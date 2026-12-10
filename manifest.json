@@ -2,7 +2,7 @@
   "name": "Mikra Mayorista",
   "short_name": "Mikra Mayorista",
   "description": "Armá tu pedido mayorista de Mikra",
-  "id": "./",
+  "id": "/Mayorista/?app=mayorista",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
