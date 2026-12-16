@@ -124,6 +124,45 @@
     .av button:disabled { opacity: .55; }
     #avBg { z-index: 95; }   /* los avisos siempre arriba de las otras ventanas */
 
+    /* Entrada con usuario y contraseña (versión con clave) */
+    .entrada { position: fixed; inset: 0; z-index: 85; background: var(--navy); display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+    .entrada.show { display: flex; }
+    .en-card { background: #fff; border-radius: 20px; padding: 26px 22px 20px; width: 100%; max-width: 360px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .en-logo img { width: 74px; height: auto; display: block; margin: 0 auto; }
+    .en-mk { font-weight: 900; letter-spacing: 7px; font-size: 1.35em; color: var(--navy); margin-top: 8px; padding-left: 7px; }
+    .en-sub { font-size: 0.68em; letter-spacing: 3px; font-weight: 800; color: var(--muted); }
+    .en-t { font-weight: 900; font-size: 1.12em; margin-top: 18px; color: var(--text); }
+    .en-x { color: var(--muted); font-size: 0.88em; margin-top: 6px; line-height: 1.4; }
+    .en-card input { width: 100%; margin-top: 10px; padding: 13px; border-radius: 12px; border: 2px solid var(--line); font-size: 16px; font-family: inherit; outline: none; text-align: center; font-weight: 700; }
+    .en-card input:focus { border-color: var(--acc); }
+    .en-card button { width: 100%; margin-top: 10px; border: none; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 900; font-size: 1em; padding: 14px; cursor: pointer; font-family: inherit; }
+    .en-card button:disabled { opacity: .6; }
+    .en-err { color: var(--bad); font-weight: 800; font-size: 0.85em; min-height: 1.2em; margin-top: 8px; text-align: center; }
+    .en-wa { display: block; margin-top: 14px; color: var(--ok); font-weight: 800; font-size: 0.85em; text-decoration: none; }
+    /* 👥 Clientes (solo Mikra) */
+    .cl-bg { position: fixed; inset: 0; z-index: 80; background: #f1f5f9; display: none; overflow-y: auto; }
+    .cl-bg.show { display: block; }
+    .cl-panel { max-width: 560px; margin: 0 auto; padding: 12px 14px 40px; }
+    .cl-h { display: flex; justify-content: space-between; align-items: center; font-size: 1.15em; padding: 6px 0 12px; }
+    .cl-h button { border: none; background: #e5e7eb; border-radius: 50%; width: 38px; height: 38px; font-size: 1.05em; cursor: pointer; }
+    .cl-ayuda { font-size: 0.82em; color: var(--muted); margin: -4px 0 12px; line-height: 1.4; }
+    .cl-nuevo { width: 100%; border: none; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 900; padding: 13px; font-size: 1em; margin-bottom: 12px; cursor: pointer; font-family: inherit; }
+    .cl-it { background: var(--card); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; display: flex; gap: 10px; align-items: center; cursor: pointer; }
+    .cl-it.baja { opacity: .55; }
+    .cl-n { flex: 1; min-width: 0; font-weight: 800; }
+    .cl-n small { display: block; color: var(--muted); font-weight: 600; font-size: 0.8em; margin-top: 2px; }
+    .cl-u { font-size: 0.72em; color: var(--muted); text-align: right; white-space: nowrap; }
+    .cf-l { display: block; font-size: 0.8em; font-weight: 800; color: var(--muted); margin-top: 12px; }
+    #cfBg .av { text-align: left; max-height: 92vh; overflow-y: auto; }
+    #cfBg .av-t { text-align: center; }
+    #cfBg .av input:not([type=checkbox]) { text-align: left; margin-top: 4px; font-weight: 700; }
+    .cf-p { display: flex; gap: 6px; }
+    .cf-p input { flex: 1; }
+    #cfBg .cf-p button { width: auto; margin-top: 4px; padding: 0 14px; background: #e5e7eb; color: var(--navy); }
+    .cf-c { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 700; font-size: 0.92em; cursor: pointer; }
+    #cfBg .cf-c input { width: 20px; height: 20px; margin: 0; flex: none; }
+    .cf-txt { white-space: pre-wrap; background: #f1f5f9; border-radius: 10px; padding: 10px; font-size: 0.85em; font-family: inherit; margin: 12px 0 0; word-break: break-word; }
+
     /* Avisos grandes (centro de la pantalla) */
     .av-bg { position: fixed; inset: 0; z-index: 90; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 24px; }
     .av-bg.show { display: flex; }
@@ -271,6 +310,16 @@
 </style>
 </head>
 <body>
+<div class="entrada" id="entrada"><div class="en-card">
+    <div class="en-logo"><img alt="Mikra" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAAA8CAMAAADPEm3EAAAAflBMVEUaJ0QaJ0QaJ0QaJ0QaJ0QaJ0QaJ0QaJ0QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABOraEfAAAAIHRSTlMB+88wT5BxsQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAExS0bsAAAHHSURBVHjarZhZksMgDETRgnT/G4/BcQZiiUUFX6kQmn4dCS8pzUaWdHww4HlRADhuVS9R8KeJA5pSNAdWESKB1oGDPfezwVvUW0mjDYeBgp9q3ZMjgfpWZZyNCzey+sxzJNA6sj+/YzUDDK3+z3MkUNNqE46GArWstuFQJFDDaheOhgJ9+WHYF2VDs7OK7nYbgf6s7UFksz1tqz0IhgPtrMI+PHuaD6cG4F3Nj6cIvE6MUgBeXE0Nw7+qiaXvUwnA49setmdRBP63mvDrLVvwbZOprAbKj3ucwbt3MmT3EK/Ao/enoQF/f5+tH8hPbrjUno8TXoB3ritsBuqnQy9GnAeq43SywcjT9hyng5YfnAXK43TIRJgEmtfhxVsETjXtwF/fEo0CpTE8m2s5qQ4ClfHJbcNr2ZrXq0kX4KHvVZjBywq8FGB1A+V1eG7oqNoR+7zL6/BNoVH5nC81sgLFtA6fG3ipNXV7wlmgtAJf5UpNVQGdVtMivJZY5d4WFbuRN+AF6hIoh/hlFOmzy+41Ox96NN+/zm/eBvEhUToO39fiwXcUdBy+tZpTOvseZan8As/ofFa0Noqm4y+nTsPfHcDnRXkL/g9CSwqb9S0SDAAAAABJRU5ErkJggg=="><div class="en-mk">MIKRA</div><div class="en-sub" id="enSub">MAYORISTA</div></div>
+    <div class="en-t">¡Bienvenido a Mikra Mayorista!</div>
+    <div class="en-x">Para brindarte una mejor atención, ingresá con tu usuario y contraseña.</div>
+    <input id="enU" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Usuario" onkeydown="if(event.key==='Enter')$('enP').focus()">
+    <input id="enP" type="password" autocomplete="current-password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')entrar()">
+    <div class="en-err" id="enErr"></div>
+    <button id="enBtn" onclick="entrar()">Entrar</button>
+    <a class="en-wa" id="enWa" href="#" target="_blank" rel="noopener">¿No tenés usuario? Pedilo por WhatsApp</a>
+</div></div>
 <div class="top">
     <div class="top-row">
         <button class="back" onclick="volver()" aria-label="Volver">‹</button>
@@ -319,6 +368,47 @@
     <button id="fpBtn" onclick="$('fpFile').click()">📷 Elegir foto nueva</button>
     <button class="peligro" id="fpOrig" onclick="fotoOriginal()">↩ Volver a la foto original</button>
     <button class="sec" id="fpCancel" onclick="cerrarFoto()">Cerrar</button></div></div>
+<div class="av-bg" id="acBg" onclick="if(event.target===this)cerrarCuenta()"><div class="av">
+    <div class="av-ic">👤</div><div class="av-t">Tu cuenta</div>
+    <div class="av-x" id="acX"></div>
+    <button class="peligro" onclick="cerrarSesion()">Cerrar sesión</button>
+    <button class="sec" onclick="cerrarCuenta()">Cerrar</button></div></div>
+<div class="av-bg" id="mkBg" onclick="if(event.target===this)cerrarMk()"><div class="av">
+    <div class="av-ic">✎</div><div class="av-t">Modo Mikra</div>
+    <div class="av-x">Tocá el <b>lápiz amarillo</b> de cualquier foto para cambiarla.</div>
+    <button onclick="cerrarMk();abrirClientes()">👥 Clientes (usuarios y contraseñas)</button>
+    <button class="peligro" onclick="cerrarMk();salirMikra()">Salir del modo Mikra</button>
+    <button class="sec" onclick="cerrarMk()">Cerrar</button></div></div>
+<div class="cl-bg" id="clBg"><div class="cl-panel">
+    <div class="cl-h"><b>👥 Clientes</b><button onclick="cerrarClientes()" aria-label="Cerrar">✕</button></div>
+    <div class="cl-ayuda">Cada cliente entra a <b>mayorista.mikra.com.ar</b> con su usuario y contraseña. Tocá uno para cambiarle la contraseña, darlo de baja o borrarlo.</div>
+    <button class="cl-nuevo" onclick="editarCliente(-1)">+ Nuevo cliente</button>
+    <div id="clList"></div>
+</div></div>
+<div class="av-bg" id="cfBg" onclick="if(event.target===this)cerrarCf()"><div class="av">
+    <div class="av-t" id="cfT"></div>
+    <div id="cfForm">
+        <label class="cf-l" for="cfNom">Nombre del cliente o negocio</label>
+        <input id="cfNom" placeholder="Ej: Moda Laura" oninput="if(!_clEd&&!_uTocado)$('cfU').value=usuarioDe(this.value)">
+        <label class="cf-l" for="cfU">Usuario (para entrar)</label>
+        <input id="cfU" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ej: modalaura" oninput="_uTocado=true">
+        <label class="cf-l" for="cfP">Contraseña</label>
+        <div class="cf-p"><input id="cfP" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"><button type="button" onclick="$('cfP').value=claveNueva()" title="Otra contraseña">↻</button></div>
+        <label class="cf-c"><input type="checkbox" id="cfPre"> Ve los precios</label>
+        <label class="cf-c" id="cfActRow"><input type="checkbox" id="cfAct"> Activo (puede entrar)</label>
+        <div class="en-err" id="cfErr"></div>
+        <button id="cfBtn" onclick="guardarCliente()">Guardar</button>
+        <button class="peligro" id="cfDel" onclick="borrarCliente()">🗑 Borrar cliente</button>
+        <button class="sec" onclick="cerrarCf()">Cancelar</button>
+    </div>
+    <div id="cfDatos" style="display:none">
+        <div class="av-x">Mandale estos datos al cliente (la contraseña después no se puede volver a ver):</div>
+        <pre class="cf-txt" id="cfTxt"></pre>
+        <button onclick="whatsDatos()">Mandar por WhatsApp</button>
+        <button class="sec" onclick="copiarDatos()">📋 Copiar</button>
+        <button class="sec" onclick="cerrarCf()">Listo</button>
+    </div>
+</div></div>
 <div class="zoom" id="zoom" onclick="this.classList.remove('show')"><img id="zoomImg" alt=""></div>
 <div class="toast" id="toast"></div>
 <div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)cerrarEditor()"><div class="sheet" id="sheet"></div></div>
@@ -328,7 +418,11 @@
 // ── Configuración ──
 const API = 'https://mikra-mayorista.rafaelassir.workers.dev';
 // Misma página, dos versiones: index.html (con precios) y 2.html (sin precios: solo artículos y cantidades)
-const SP = /\/2(\.html)?$/.test(location.pathname) || new URLSearchParams(location.search).has('sp');
+const SP_LINK = /\/2(\.html)?$/.test(location.pathname) || new URLSearchParams(location.search).has('sp');
+let SP = SP_LINK;   // también se pone en true si el cliente que entró es "sin precios"
+// Versión CON CLAVE (mayorista.mikra.com.ar): cada cliente entra con su usuario y contraseña.
+// En GitHub (rafa0600.github.io/Mayorista) queda abierta, como siempre.
+const CON_CLAVE = /(^|\.)mikra\.com\.ar$/i.test(location.hostname) || /\/MikraMayorista\//i.test(location.pathname) || new URLSearchParams(location.search).has('clave');
 const K_PEDIDO = SP ? 'mk_may_pedido_sp' : 'mk_may_pedido';   // cada versión con su propio pedido
 const WHATSAPP = '5491124824669';   // número de Mikra con código de país, ej. '5491112345678'. Vacío = elegir el contacto al compartir.
 
@@ -368,9 +462,51 @@ function sacudir(sku) { const el = document.querySelector('.t[data-sku="' + sku 
 function juntarY(l) { return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1]; }
 
 // ── Nombre: se pide UNA vez y queda guardado (se cambia con 👤 arriba) ──
-function getNombre() { try { return (localStorage.getItem('mk_may_nombre') || '').trim(); } catch (e) { return ''; } }
+function getNombre() {
+    if (CON_CLAVE) { const c = getCuenta(); return (c && c.nombre) || ''; }
+    try { return (localStorage.getItem('mk_may_nombre') || '').trim(); } catch (e) { return ''; }
+}
+// ── Cuenta (versión con clave): usuario + contraseña los valida el Worker; acá queda solo un permiso firmado ──
+function getTok() { try { return localStorage.getItem('mk_may_tok') || ''; } catch (e) { return ''; } }
+function getCuenta() { try { return JSON.parse(localStorage.getItem('mk_may_cuenta') || 'null'); } catch (e) { return null; } }
+function setCuenta(c) { try { localStorage.setItem('mk_may_cuenta', JSON.stringify(c)); } catch (e) {} }
+function abrirCuenta() {
+    const c = getCuenta() || {};
+    $('acX').innerHTML = 'Entraste como <b>' + esc(c.nombre || '') + '</b>' + (c.u ? '<br>Usuario: ' + esc(c.u) : '');
+    $('acBg').classList.add('show');
+}
+function cerrarCuenta() { $('acBg').classList.remove('show'); }
+function mostrarEntrada(msg) {
+    $('enErr').textContent = msg || ''; $('enP').value = '';
+    $('enWa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hola! Quiero acceso al catálogo mayorista de Mikra.');
+    $('entrada').classList.add('show');
+}
+function cerrarSesion(msg) {
+    ['mk_may_tok', 'mk_may_cuenta', 'mk_may_adm'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    cerrarCuenta(); CAT = null; $('main').innerHTML = '';
+    pintarYo(); if (typeof pintarMk === 'function') pintarMk();
+    mostrarEntrada(msg);
+}
+async function entrar() {
+    const u = $('enU').value.trim(), pw = $('enP').value;
+    if (!u || !pw) { $('enErr').textContent = 'Completá usuario y contraseña'; return; }
+    $('enBtn').disabled = true; $('enBtn').textContent = 'Entrando…'; $('enErr').textContent = '';
+    try {
+        const r = await fetch(API + '/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ u, p: pw }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.token) { $('enErr').textContent = d.error || 'No se pudo entrar'; $('enP').value = ''; $('enP').focus(); return; }
+        try { localStorage.setItem('mk_may_tok', d.token); if (d.tipo === 'admin') localStorage.setItem('mk_may_adm', d.token); } catch (e) {}
+        setCuenta({ tipo: d.tipo, u: d.tipo === 'cliente' ? u.toLowerCase() : '', nombre: d.nombre, precios: d.precios });
+        $('entrada').classList.remove('show'); $('enP').value = '';
+        pintarYo(); if (typeof pintarMk === 'function') pintarMk();
+        $('main').innerHTML = '<div class="cargando">Cargando catálogo…</div>';
+        cargar();
+    } catch (e) { $('enErr').textContent = 'Sin conexión. Probá de nuevo.'; }
+    finally { $('enBtn').disabled = false; $('enBtn').textContent = 'Entrar'; }
+}
 function pintarYo() { const n = getNombre(); $('yoBtn').textContent = n ? n[0].toUpperCase() : '👤'; }
 function abrirNombre(primera) {
+    if (CON_CLAVE) return abrirCuenta();
     $('nmT').textContent = primera ? '¡Bienvenido a Mikra Mayorista!' : 'Tu nombre o el de tu negocio';
     $('nmX').innerHTML = primera
         ? 'Para brindarte una mejor atención, brindanos tu nombre o el de tu negocio.<br><br>Así podremos identificar tus pedidos y ofrecerte una atención más personalizada.'
@@ -395,10 +531,16 @@ function hace(ts) {
 
 async function cargar(silencioso) {   // devuelve cuántos talles del pedido hubo que corregir
     try {
-        const r = await fetch(API + '/catalogo' + (SP ? '?sp=1' : ''), { cache: 'no-store' });
+        const r = await fetch(API + '/catalogo' + (SP_LINK ? '?sp=1' : ''), { cache: 'no-store', headers: CON_CLAVE ? { 'X-Token': getTok() } : {} });
+        if (r.status === 401 && CON_CLAVE) { cerrarSesion('Tu acceso venció o fue dado de baja. Volvé a entrar.'); return null; }
         const d = await r.json();
         if (!d || !d.arts) throw new Error(d && d.error || 'sin datos');
         CAT = d;
+        if (CON_CLAVE && d.yo) {   // datos de la cuenta al día (si Mikra le cambió nombre o precios)
+            setCuenta({ ...(getCuenta() || {}), ...d.yo });
+            SP = SP_LINK || d.yo.precios === false;
+            pintarYo(); aplicarSP();
+        }
         // primero los colores con más stock (el worker manda rangos: se suman)
         CAT.arts.forEach(a => {
             a.cols.sort((x, y) => puntos(y) - puntos(x) || x.c.localeCompare(y.c, 'es'));
@@ -764,7 +906,7 @@ function pintarCart() {
     h += SP ? '<div class="tot"><span>TOTAL</span><span>' + prendas + (prendas === 1 ? ' prenda' : ' prendas') + '</span></div>'
             : '<div class="tot"><span>TOTAL<small>' + prendas + ' prendas</small></span><span>' + fmt(total) + '</span></div>';
     const nom = getNombre();
-    h += '<div class="quien"><span>Pedido a nombre de <b>' + (nom ? esc(nom) : '—') + '</b></span><button onclick="abrirNombre()">' + (nom ? 'Cambiar' : 'Poner nombre') + '</button></div>';
+    h += '<div class="quien"><span>Pedido a nombre de <b>' + (nom ? esc(nom) : '—') + '</b></span>' + (CON_CLAVE ? '' : '<button onclick="abrirNombre()">' + (nom ? 'Cambiar' : 'Poner nombre') + '</button>') + '</div>';
     h += '<div class="campo"><label>Nota (opcional)</label><textarea id="cliNota" rows="2" placeholder="Ej: envío por expreso…" oninput="_nota=this.value">' + esc(_nota) + '</textarea></div>';
     h += '<button class="btn-wa" onclick="enviar()"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Enviar pedido por WhatsApp</button>';
     h += '<div class="nota">' + (SP ? '' : 'Precios mayoristas. ') + 'El stock se confirma al preparar el pedido.</div>';
@@ -793,11 +935,12 @@ function vaciar() {
 let _enviando = false, _enviarDespues = false;
 async function enviar() {
     const nombre = getNombre();
-    if (!nombre) { _enviarDespues = true; abrirNombre(true); return; }
+    if (!nombre) { if (CON_CLAVE) return mostrarEntrada(); _enviarDespues = true; abrirNombre(true); return; }
     if (_enviando) return;
     _enviando = true; toast('Revisando stock…');
     let cambios = 0;
     try { cambios = await cargar(true); } finally { _enviando = false; }
+    if (cambios === null) return;   // se cortó la sesión
     if (cambios) { vibrar(80); aviso('🔄', 'El stock cambió', 'Mientras armabas el pedido se vendieron algunas prendas. Ya lo ajustamos: revisalo y volvé a tocar <b>Enviar</b>.'); return; }
     if (!Object.keys(pedido).length) return;
     const nota = (_nota || '').trim();
@@ -832,7 +975,8 @@ function pintar() {
     pintarBarra();
 }
 pintarYo();
-cargar().then(() => { if (CAT && !getNombre()) abrirNombre(true); });
+if (CON_CLAVE && !getTok()) mostrarEntrada();
+else cargar().then(() => { if (!CON_CLAVE && CAT && !getNombre()) abrirNombre(true); });
 // si la página quedó abierta un rato, al volver a mirarla trae el stock nuevo
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && CAT && Date.now() - _cargadoAt > 5 * 60 * 1000) cargar(true);
@@ -844,7 +988,7 @@ function getAdm() { try { return localStorage.getItem('mk_may_adm') || ''; } cat
 function esAdm() { const t = getAdm(); return !!t && Number(t.split('.')[0]) > Date.now(); }
 function pintarMk() { $('mkBtn').classList.toggle('on', esAdm()); }
 function tocarMikra() {
-    if (esAdm()) return aviso('✎', 'Modo edición activo', 'Tocá el <b>lápiz amarillo</b> de cualquier foto (en la lista o adentro de cada artículo) para cambiarla.<br><br>Para salir, tocá <b>Salir</b> arriba de la lista.');
+    if (esAdm()) return $('mkBg').classList.add('show');
     $('lgErr').textContent = ''; $('lgU').value = ''; $('lgP').value = '';
     $('lgBg').classList.add('show'); setTimeout(() => $('lgU').focus(), 80);
 }
@@ -862,6 +1006,81 @@ async function entrarMikra() {
         toast('✎ Modo edición: tocá el lápiz de una foto');
     } catch (e) { $('lgErr').textContent = 'Sin conexión. Probá de nuevo.'; }
     finally { $('lgBtn').disabled = false; $('lgBtn').textContent = 'Entrar'; }
+}
+function cerrarMk() { $('mkBg').classList.remove('show'); }
+// ── 👥 Clientes (solo Mikra): usuario + contraseña de cada mayorista para la versión con clave ──
+const LINK_CLAVE = 'https://mayorista.mikra.com.ar/';
+let _cls = [], _clEd = null, _uTocado = false, _datos = '';
+function claveNueva() { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let r = ''; for (let i = 0; i < 6; i++) r += a[Math.floor(Math.random() * a.length)]; return r; }
+function usuarioDe(n) { return String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 20); }
+async function apiCl(method, body, qs) {
+    const r = await fetch(API + '/admin/clientes' + (qs || ''), { method, headers: { 'X-Token': getAdm(), ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) { salirMikra(); cerrarCf(); cerrarClientes(); aviso('🔒', 'Volvé a entrar', 'Tocá el círculo de la M y poné usuario y contraseña.'); return null; }
+    if (!r.ok || !d.ok) throw new Error(d.error || 'No se pudo');
+    return d;
+}
+async function abrirClientes() {
+    $('clBg').classList.add('show'); $('clList').innerHTML = '<div class="cargando">Cargando…</div>';
+    try { const d = await apiCl('GET'); if (!d) return; _cls = d.clientes; pintarClientes(); }
+    catch (e) { $('clList').innerHTML = '<div class="vacio">' + esc(e.message) + '</div>'; }
+}
+function cerrarClientes() { $('clBg').classList.remove('show'); }
+function fechaCorta(ts) {
+    if (!ts) return 'nunca';
+    const d = new Date(ts);
+    return d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+}
+function pintarClientes() {
+    $('clList').innerHTML = _cls.length ? _cls.map((c, i) => '<div class="cl-it' + (c.activo ? '' : ' baja') + '" onclick="editarCliente(' + i + ')">' +
+        '<div class="cl-n">' + esc(c.nombre) + '<small>' + esc(c.u) + ' · ' + (c.precios ? 'con precios' : 'sin precios') + (c.activo ? '' : ' · DADO DE BAJA') + '</small></div>' +
+        '<div class="cl-u">Último ingreso<br><b>' + fechaCorta(c.ultimo) + '</b></div></div>').join('')
+        : '<div class="vacio">Todavía no hay clientes.<br>Tocá “+ Nuevo cliente”.</div>';
+}
+function editarCliente(i) {
+    const c = i < 0 ? null : _cls[i];
+    _clEd = c; _uTocado = false;
+    $('cfT').textContent = c ? 'Editar cliente' : 'Nuevo cliente';
+    $('cfNom').value = c ? c.nombre : '';
+    $('cfU').value = c ? c.u : ''; $('cfU').disabled = !!c;
+    $('cfP').value = c ? '' : claveNueva(); $('cfP').placeholder = c ? 'Vacío = no cambiar' : 'Contraseña';
+    $('cfPre').checked = c ? c.precios : true;
+    $('cfAct').checked = c ? c.activo : true;
+    $('cfActRow').style.display = c ? '' : 'none'; $('cfDel').style.display = c ? '' : 'none';
+    $('cfErr').textContent = ''; $('cfForm').style.display = ''; $('cfDatos').style.display = 'none';
+    $('cfBg').classList.add('show');
+    if (!c) setTimeout(() => $('cfNom').focus(), 80);
+}
+function cerrarCf() { $('cfBg').classList.remove('show'); }
+async function guardarCliente() {
+    const nombre = $('cfNom').value.trim(), u = ($('cfU').value.trim() || usuarioDe(nombre)).toLowerCase(), pw = $('cfP').value.trim();
+    if (!nombre) { $('cfErr').textContent = 'Poné el nombre del cliente'; return; }
+    if (!_clEd && !pw) { $('cfErr').textContent = 'Poné una contraseña'; return; }
+    $('cfBtn').disabled = true; $('cfErr').textContent = '';
+    try {
+        const d = await apiCl('POST', { nuevo: !_clEd, u, nombre, p: pw, precios: $('cfPre').checked, activo: _clEd ? $('cfAct').checked : true });
+        if (!d) return;
+        const L = await apiCl('GET'); if (L) { _cls = L.clientes; pintarClientes(); }
+        if (pw) {   // contraseña nueva: mostrar los datos para mandarle
+            _datos = 'Hola ' + nombre + '! Este es tu acceso al catálogo mayorista de Mikra 👇\n' + LINK_CLAVE + '\nUsuario: ' + u + '\nContraseña: ' + pw;
+            $('cfT').textContent = '✓ Listo'; $('cfTxt').textContent = _datos;
+            $('cfForm').style.display = 'none'; $('cfDatos').style.display = '';
+        } else { cerrarCf(); toast('✓ Guardado'); }
+    } catch (e) { $('cfErr').textContent = e.message; }
+    finally { $('cfBtn').disabled = false; }
+}
+async function copiarDatos() {
+    try { await navigator.clipboard.writeText(_datos); toast('📋 Copiado'); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('cfTxt')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast('Mantené apretado para copiar'); }
+}
+function whatsDatos() { window.open('https://wa.me/?text=' + encodeURIComponent(_datos), '_blank'); }
+async function borrarCliente() {
+    if (!_clEd || !confirm('¿Borrar a ' + _clEd.nombre + '? Ya no va a poder entrar.')) return;
+    try {
+        const d = await apiCl('DELETE', null, '?u=' + encodeURIComponent(_clEd.u)); if (!d) return;
+        const L = await apiCl('GET'); if (L) { _cls = L.clientes; pintarClientes(); }
+        cerrarCf(); toast('Cliente borrado');
+    } catch (e) { $('cfErr').textContent = e.message; }
 }
 function salirMikra() { try { localStorage.removeItem('mk_may_adm'); } catch (e) {} pintarMk(); pintar(); toast('Saliste del modo edición'); }
 function portada(a) { return a.img || (a.cols.find(c => c.img) || {}).img || ''; }
@@ -935,7 +1154,12 @@ async function fotoOriginal() {
 }
 pintarMk();
 
-if (SP) { document.title = 'Mikra · Catálogo'; $('brand').innerHTML = 'MIKRA<small>CATÁLOGO</small>'; }
+function aplicarSP() {
+    document.title = SP ? 'Mikra · Catálogo' : 'Mikra · Mayorista';
+    $('brand').innerHTML = 'MIKRA<small>' + (SP ? 'CATÁLOGO' : 'MAYORISTA') + '</small>';
+    $('enSub').textContent = SP_LINK ? 'CATÁLOGO' : 'MAYORISTA';
+}
+aplicarSP();
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>
