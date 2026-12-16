@@ -294,8 +294,8 @@
 <script>
 // ── Configuración ──
 const API = 'https://mikra-mayorista.rafaelassir.workers.dev';
-// Misma página, dos versiones: index.html (con precios) y sin-precios.html (solo artículos y cantidades)
-const SP = /sin-precios/i.test(location.pathname) || new URLSearchParams(location.search).has('sp');
+// Misma página, dos versiones: index.html (con precios) y 2.html (sin precios: solo artículos y cantidades)
+const SP = /\/2(\.html)?$/.test(location.pathname) || new URLSearchParams(location.search).has('sp');
 const K_PEDIDO = SP ? 'mk_may_pedido_sp' : 'mk_may_pedido';   // cada versión con su propio pedido
 const WHATSAPP = '5491124824669';   // número de Mikra con código de país, ej. '5491112345678'. Vacío = elegir el contacto al compartir.
 
