@@ -107,6 +107,23 @@
     /* Botón de la cuenta (nombre) */
     .yo { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: rgba(255,255,255,.12); color: #fff; font-weight: 900; font-size: 0.95em; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
 
+    /* Botón Mikra (modo edición de fotos) */
+    .mk { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: #fff; color: var(--navy); font-weight: 900; font-size: 1.05em; font-family: Georgia, 'Times New Roman', serif; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; position: relative; }
+    .mk img { width: 24px; height: auto; display: block; margin-top: 1px; }
+    .mk.on { border-color: #fbbf24; box-shadow: 0 0 0 2px #fbbf24; }
+    .mk.on::after { content: '✎'; position: absolute; right: -6px; bottom: -5px; width: 17px; height: 17px; border-radius: 50%; background: #fbbf24; color: #111827; font-size: 11px; font-family: sans-serif; display: flex; align-items: center; justify-content: center; }
+    .pen { position: absolute; top: 6px; left: 6px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: none; background: #fbbf24; color: #111827; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; padding: 0; }
+    .col .ph { position: relative; }
+    .col .ph .pen { width: 30px; height: 30px; font-size: 15px; top: 4px; left: 4px; }
+    .adm-bar { background: #fef3c7; color: #92400e; border: 1.5px solid #fbbf24; border-radius: 12px; padding: 9px 12px; font-size: 0.85em; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .adm-bar button { border: none; background: #92400e; color: #fff; border-radius: 9px; padding: 7px 11px; font-weight: 800; font-size: 0.95em; cursor: pointer; white-space: nowrap; }
+    .fp-img { width: 150px; aspect-ratio: 3/4; margin: 12px auto 0; border-radius: 12px; overflow: hidden; background: #e5e7eb; }
+    .fp-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .av button.sec { background: #fff; color: var(--navy); border: 2px solid var(--line); margin-top: 8px; }
+    .av button.peligro { background: #fff; color: var(--bad); border: 2px solid #fecaca; margin-top: 8px; }
+    .av button:disabled { opacity: .55; }
+    #avBg { z-index: 95; }   /* los avisos siempre arriba de las otras ventanas */
+
     /* Avisos grandes (centro de la pantalla) */
     .av-bg { position: fixed; inset: 0; z-index: 90; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 24px; }
     .av-bg.show { display: flex; }
@@ -264,6 +281,7 @@
         <button onclick="limpiarBusqueda()" aria-label="Borrar">✕</button>
         <div class="sug" id="sug" onpointerdown="event.preventDefault()"></div>
     </div>
+    <button class="mk" id="mkBtn" onclick="tocarMikra()" aria-label="Mikra" title="Mikra"><img alt="Mikra" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAAA8CAMAAADPEm3EAAAAflBMVEUaJ0QaJ0QaJ0QaJ0QaJ0QaJ0QaJ0QaJ0QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABOraEfAAAAIHRSTlMB+88wT5BxsQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAExS0bsAAAHHSURBVHjarZhZksMgDETRgnT/G4/BcQZiiUUFX6kQmn4dCS8pzUaWdHww4HlRADhuVS9R8KeJA5pSNAdWESKB1oGDPfezwVvUW0mjDYeBgp9q3ZMjgfpWZZyNCzey+sxzJNA6sj+/YzUDDK3+z3MkUNNqE46GArWstuFQJFDDaheOhgJ9+WHYF2VDs7OK7nYbgf6s7UFksz1tqz0IhgPtrMI+PHuaD6cG4F3Nj6cIvE6MUgBeXE0Nw7+qiaXvUwnA49setmdRBP63mvDrLVvwbZOprAbKj3ucwbt3MmT3EK/Ao/enoQF/f5+tH8hPbrjUno8TXoB3ritsBuqnQy9GnAeq43SywcjT9hyng5YfnAXK43TIRJgEmtfhxVsETjXtwF/fEo0CpTE8m2s5qQ4ClfHJbcNr2ZrXq0kX4KHvVZjBywq8FGB1A+V1eG7oqNoR+7zL6/BNoVH5nC81sgLFtA6fG3ipNXV7wlmgtAJf5UpNVQGdVtMivJZY5d4WFbuRN+AF6hIoh/hlFOmzy+41Ox96NN+/zm/eBvEhUToO39fiwXcUdBy+tZpTOvseZan8As/ofFa0Noqm4y+nTsPfHcDnRXkL/g9CSwqb9S0SDAAAAABJRU5ErkJggg=="></button>
     <button class="yo" id="yoBtn" onclick="abrirNombre()" aria-label="Mi nombre" title="Cambiar mi nombre">👤</button>
     </div>
 </div>
@@ -286,6 +304,21 @@
     <div class="av-x" id="nmX"></div>
     <input id="nmInp" autocomplete="organization" placeholder="Ej: Moda Laura" onkeydown="if(event.key==='Enter')guardarNombre()">
     <button onclick="guardarNombre()">Continuar</button></div></div>
+<div class="av-bg" id="lgBg" onclick="if(event.target===this)cerrarLogin()"><div class="av">
+    <div class="av-ic">🔒</div><div class="av-t">Entrar como Mikra</div>
+    <div class="av-x">Para cambiar las fotos del catálogo.</div>
+    <input id="lgU" autocomplete="username" placeholder="Usuario" autocapitalize="none" onkeydown="if(event.key==='Enter')$('lgP').focus()">
+    <input id="lgP" type="password" autocomplete="current-password" placeholder="Contraseña" style="margin-top:8px" onkeydown="if(event.key==='Enter')entrarMikra()">
+    <div class="av-x" id="lgErr" style="color:var(--bad);font-weight:800;min-height:1.2em"></div>
+    <button id="lgBtn" onclick="entrarMikra()">Entrar</button>
+    <button class="sec" onclick="cerrarLogin()">Cancelar</button></div></div>
+<div class="av-bg" id="fpBg" onclick="if(event.target===this&&!_fp.subiendo)cerrarFoto()"><div class="av">
+    <div class="av-t" id="fpT"></div><div class="av-x" id="fpX"></div>
+    <div class="fp-img" id="fpImg"></div>
+    <input type="file" id="fpFile" accept="image/*" style="display:none" onchange="subirFoto(this.files[0]); this.value=''">
+    <button id="fpBtn" onclick="$('fpFile').click()">📷 Elegir foto nueva</button>
+    <button class="peligro" id="fpOrig" onclick="fotoOriginal()">↩ Volver a la foto original</button>
+    <button class="sec" id="fpCancel" onclick="cerrarFoto()">Cerrar</button></div></div>
 <div class="zoom" id="zoom" onclick="this.classList.remove('show')"><img id="zoomImg" alt=""></div>
 <div class="toast" id="toast"></div>
 <div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)cerrarEditor()"><div class="sheet" id="sheet"></div></div>
@@ -467,7 +500,7 @@ function pintarSug() {
     if (!_sug.length) { box.innerHTML = '<div class="sug-todo" style="color:var(--muted)">Sin resultados</div>'; box.classList.add('show'); return; }
     box.innerHTML = '<div class="sug-todo" onclick="cerrarSug();$(\'q\').blur()">🔍 Ver los ' + todos.length + ' resultados de "' + esc($('q').value.trim()) + '"</div>' +
         _sug.map((a, i) => {
-            const img = (a.cols.find(c => c.img) || {}).img || '';
+            const img = portada(a);
             return '<div class="sug-it" onclick="irSug(' + i + ')"><div class="mini">' + (img ? '<img src="' + esc(chica(img)) + '" referrerpolicy="no-referrer" alt="">' : '') + '</div>' +
                 '<div class="sn">' + esc(a.v || a.n) + ((a._col || cuantosColores(a)) ? '<small>' + (a._col ? 'en color ' + esc(a._col) : cuantosColores(a)) + '</small>' : '') + '</div>' + (SP ? '' : '<span class="sp">' + fmt(a.p) + '</span>') + '<span class="ir">›</span></div>';
         }).join('');
@@ -485,12 +518,13 @@ function pintarLista() {
     let h = '';
     if (cats.length) h += '<div class="cats"><button class="' + (catSel ? '' : 'act') + '" onclick="elegirCat(\'\')">Todos</button>' +
         cats.map(k => '<button class="' + (catSel === k ? 'act' : '') + '" onclick="elegirCat(\'' + esc(k) + '\')">' + esc(k) + '<small>' + CAT.arts.filter(a => (a.k || []).includes(k)).length + '</small></button>').join('') + '</div>';
+    if (esAdm()) h += '<div class="adm-bar"><span>✎ Modo edición: tocá el lápiz de una foto para cambiarla</span><button onclick="salirMikra()">Salir</button></div>';
     h += '<div class="info"><span>' + filtrados.length + ' artículos' + (SP ? '' : ' · precios mayoristas') + '</span><span>Stock ' + hace(CAT.stockAt) + '</span></div>';
     if (!filtrados.length) h += '<div class="vacio">' + ($('q').value.trim() ? 'No encontramos "' + esc($('q').value) + '"' + (catSel ? ' en ' + esc(catSel) : '') : 'No hay artículos en ' + esc(catSel)) + '</div>';
     h += '<div class="grid">' + filtrados.map((a, i) => {
-        const img = (a.cols.find(c => c.img) || {}).img || '';
+        const img = portada(a);
         const enc = enPedidoDe(a.n);
-        return '<div class="art" onclick="abrirArt(' + i + ')"><div class="ph">' +
+        return '<div class="art" onclick="abrirArt(' + i + ')"><div class="ph">' + (esAdm() ? '<button class="pen" onclick="event.stopPropagation();penArt(' + i + ')" aria-label="Cambiar foto">✎</button>' : '') +
             (img ? '<img src="' + esc(chica(img)) + '" loading="lazy" referrerpolicy="no-referrer" alt="">' : '') +
             (enc ? '<span class="enc">🛒 ' + enc + '</span>' : '') + '</div>' +
             '<div class="bd"><div class="nm">' + esc(a.v || a.n) + '</div>' + (SP ? '' : '<div class="pr">' + fmt(a.p) + ' <small>c/u</small></div>') + '' +
@@ -507,7 +541,7 @@ function pintarArt() {
     h += '<div class="leyenda">Tocá un talle para sumar 1 · mantenelo apretado (o ✎ Editar) para escribir cuántas. "+10" = hay más de 10 · "Últimas" = quedan pocas · <b style="color:var(--warn)">naranja</b> = ya tenés todo lo que hay.</div>';
     a.cols.forEach((c, ci) => {
         const enColor = c.t.reduce((s, t) => s + ((pedido[t[1]] || {}).q || 0), 0);
-        h += '<div class="col"><div class="ph" onclick="zoom(\'' + esc(c.img) + '\')">' + (c.img ? '<img src="' + esc(chica(c.img)) + '" loading="lazy" referrerpolicy="no-referrer" alt="">' : '') + '</div>' +
+        h += '<div class="col"><div class="ph" onclick="zoom(\'' + esc(c.img) + '\')">' + (esAdm() ? '<button class="pen" onclick="event.stopPropagation();penCol(' + ci + ')" aria-label="Cambiar foto">✎</button>' : '') + (c.img ? '<img src="' + esc(chica(c.img)) + '" loading="lazy" referrerpolicy="no-referrer" alt="">' : '') + '</div>' +
             '<div class="der"><div class="cn"><span>' + esc(c.c) + '</span>' + (enColor ? '<span class="cnt">' + enColor + '</span>' : '') + '</div><div class="tz">';
         c.t.forEach(t => {
             const [talle, sku, r] = t, q = (pedido[sku] || {}).q || 0, tope = q > 0 && q >= maxDe(sku);
@@ -805,6 +839,102 @@ document.addEventListener('visibilitychange', () => {
 });
 </script>
 <script>
+// ── Modo Mikra: cambiar fotos (usuario + contraseña los valida el Worker; acá solo queda un permiso firmado por 90 días) ──
+function getAdm() { try { return localStorage.getItem('mk_may_adm') || ''; } catch (e) { return ''; } }
+function esAdm() { const t = getAdm(); return !!t && Number(t.split('.')[0]) > Date.now(); }
+function pintarMk() { $('mkBtn').classList.toggle('on', esAdm()); }
+function tocarMikra() {
+    if (esAdm()) return aviso('✎', 'Modo edición activo', 'Tocá el <b>lápiz amarillo</b> de cualquier foto (en la lista o adentro de cada artículo) para cambiarla.<br><br>Para salir, tocá <b>Salir</b> arriba de la lista.');
+    $('lgErr').textContent = ''; $('lgU').value = ''; $('lgP').value = '';
+    $('lgBg').classList.add('show'); setTimeout(() => $('lgU').focus(), 80);
+}
+function cerrarLogin() { $('lgBg').classList.remove('show'); }
+async function entrarMikra() {
+    const u = $('lgU').value.trim(), pw = $('lgP').value;
+    if (!u || !pw) { $('lgErr').textContent = 'Completá usuario y contraseña'; return; }
+    $('lgBtn').disabled = true; $('lgBtn').textContent = 'Entrando…'; $('lgErr').textContent = '';
+    try {
+        const r = await fetch(API + '/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ u, p: pw }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.token) { $('lgErr').textContent = d.error || 'No se pudo entrar'; $('lgP').value = ''; $('lgP').focus(); return; }
+        try { localStorage.setItem('mk_may_adm', d.token); } catch (e) {}
+        cerrarLogin(); pintarMk(); pintar();
+        toast('✎ Modo edición: tocá el lápiz de una foto');
+    } catch (e) { $('lgErr').textContent = 'Sin conexión. Probá de nuevo.'; }
+    finally { $('lgBtn').disabled = false; $('lgBtn').textContent = 'Entrar'; }
+}
+function salirMikra() { try { localStorage.removeItem('mk_may_adm'); } catch (e) {} pintarMk(); pintar(); toast('Saliste del modo edición'); }
+function portada(a) { return a.img || (a.cols.find(c => c.img) || {}).img || ''; }
+const esPropia = u => String(u || '').startsWith(API + '/foto');
+let _fp = {};
+function penArt(i) { const a = filtrados[i]; abrirFoto(a, ''); }
+function penCol(ci) { abrirFoto(artActual, artActual.cols[ci].c); }
+function abrirFoto(a, c) {
+    const col = c ? a.cols.find(x => x.c === c) : null;
+    const img = c ? (col && col.img) : portada(a);
+    _fp = { n: a.n, c, subiendo: false };
+    $('fpT').textContent = c ? c : 'Foto de portada';
+    $('fpX').textContent = (a.v || a.n) + (c ? '' : ' · la que se ve en la lista');
+    $('fpImg').innerHTML = img ? '<img src="' + esc(chica(img)) + '" referrerpolicy="no-referrer" alt="">' : '';
+    $('fpOrig').style.display = (c ? esPropia(img) : !!a.img) ? '' : 'none';
+    $('fpBtn').disabled = false; $('fpBtn').textContent = '📷 Elegir foto nueva';
+    $('fpBg').classList.add('show');
+}
+function cerrarFoto() { $('fpBg').classList.remove('show'); }
+function achicar(file, max = 1200) {   // la foto del celular se achica antes de subir (rápido y liviano)
+    return new Promise((ok, mal) => {
+        const img = new Image(), url = URL.createObjectURL(file);
+        img.onload = () => {
+            const k = Math.min(1, max / Math.max(img.width, img.height));
+            const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            URL.revokeObjectURL(url);
+            cv.toBlob(b => b ? ok(b) : mal(new Error('No se pudo leer la foto')), 'image/jpeg', 0.85);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('Ese archivo no es una foto')); };
+        img.src = url;
+    });
+}
+function aplicarFoto(n, c, img) {   // cambia la foto en lo que ya está cargado (sin recargar)
+    const a = CAT && CAT.arts.find(x => x.n === n);
+    if (!a) return;
+    if (!c) { if (img) a.img = img; else delete a.img; }
+    else { const col = a.cols.find(x => x.c === c); if (col) col.img = img || ''; }
+    pintar();
+}
+async function mandarFoto(method, body) {
+    const r = await fetch(API + '/admin/foto?n=' + encodeURIComponent(_fp.n) + '&c=' + encodeURIComponent(_fp.c), {
+        method, headers: { 'X-Token': getAdm(), ...(body ? { 'Content-Type': 'image/jpeg' } : {}) }, body });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) { salirMikra(); cerrarFoto(); aviso('🔒', 'Volvé a entrar', 'Por seguridad hay que poner usuario y contraseña de nuevo.'); return null; }
+    if (!r.ok || !d.ok) throw new Error(d.error || 'No se pudo guardar');
+    return d;
+}
+async function subirFoto(file) {
+    if (!file) return;
+    _fp.subiendo = true; $('fpBtn').disabled = true; $('fpCancel').disabled = true; $('fpBtn').textContent = 'Subiendo…';
+    try {
+        const blob = await achicar(file);
+        $('fpImg').innerHTML = '<img src="' + URL.createObjectURL(blob) + '" alt="">';
+        const d = await mandarFoto('POST', blob);
+        if (!d) return;
+        aplicarFoto(_fp.n, _fp.c, d.img);
+        cerrarFoto(); toast('✓ Foto guardada en la nube');
+    } catch (e) { aviso('⚠️', 'No se pudo subir la foto', esc(e.message)); }
+    finally { _fp.subiendo = false; $('fpCancel').disabled = false; $('fpBtn').disabled = false; $('fpBtn').textContent = '📷 Elegir foto nueva'; }
+}
+async function fotoOriginal() {
+    $('fpOrig').disabled = true;
+    try {
+        const d = await mandarFoto('DELETE');
+        if (!d) return;
+        aplicarFoto(_fp.n, _fp.c, d.img);
+        cerrarFoto(); toast('↩ Volvió la foto original');
+    } catch (e) { aviso('⚠️', 'No se pudo', esc(e.message)); }
+    finally { $('fpOrig').disabled = false; }
+}
+pintarMk();
+
 if (SP) { document.title = 'Mikra · Catálogo'; $('brand').innerHTML = 'MIKRA<small>CATÁLOGO</small>'; }
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
